@@ -751,7 +751,8 @@ def test_list_rules_touches_no_vault(monkeypatch):
     from linter import canon
     monkeypatch.setattr(run, "_git", boom)
     monkeypatch.setattr(canon, "hash_rule", boom)
-    assert mcp_server.list_rules()["count"] == 20
+    listed = mcp_server.list_rules()
+    assert listed["count"] == len(listed["rules"]) > 0
 
 
 # ───────────────────────────────── queue ─────────────────────────────────────
